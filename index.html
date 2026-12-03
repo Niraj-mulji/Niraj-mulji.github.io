@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niraj Mulji</title>
+<meta name="description" content="Niraj Mulji, mechatronic engineer (B.Eng Hons, Curtin University). Projects in CFD nozzle design, audio machine learning and edge computer vision.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: each project is a "drawing sheet" with a title block, the way an engineering drawing is filed. Figures sit on a paper plate in both themes. */
+:root {
+  --paper: #eef1f4;        /* page ground: cool drafting paper */
+  --sheet: #f8fafb;        /* raised sheet surface */
+  --ink: #15212c;          /* primary text */
+  --ink-soft: #4a5866;     /* secondary text */
+  --rule: #c9d1d9;         /* hairlines, title-block grid */
+  --accent: #0d6b8c;       /* flow blue: links, active marks */
+  --mark: #d6452b;         /* "selected" red, as in the thesis charts */
+  --plate: #ffffff;        /* figure backing, stays light so charts read */
+  --draft-bg: #fff3d6;     /* draft-note chip */
+  --draft-fg: #7a5200;
+
+  --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.2rem;
+  --step-4: clamp(2.6rem, 7vw, 4.8rem);
+  --gap: clamp(1rem, 3vw, 2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f161c; --sheet: #151e26; --ink: #e3e9ee; --ink-soft: #9aa8b5;
+    --rule: #2a3742; --accent: #4fb3d9; --mark: #ff7a5c; --plate: #f4f6f8;
+    --draft-bg: #3a2f12; --draft-fg: #f2cf7a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f161c; --sheet: #151e26; --ink: #e3e9ee; --ink-soft: #9aa8b5;
+  --rule: #2a3742; --accent: #4fb3d9; --mark: #ff7a5c; --plate: #f4f6f8;
+  --draft-bg: #3a2f12; --draft-fg: #f2cf7a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1120px; margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.1; margin: 0; }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+.label { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Draft markers: visible only so the owner knows what to fill in */
+.draft {
+  display: inline-block; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.03em;
+  background: var(--draft-bg); color: var(--draft-fg); padding: 0.1em 0.5em; border-radius: 3px;
+  vertical-align: 0.1em; font-style: normal; text-transform: none;
+}
+
+/* Top bar */
+.top {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding-block: 1.25rem; border-bottom: 1px solid var(--rule);
+}
+.top .id { font-family: var(--f-display); font-weight: 700; font-stretch: 112%; letter-spacing: 0.02em; }
+.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.top nav a { color: var(--ink); text-decoration: none; font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.top nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--gap); padding-block: clamp(2.5rem, 6vw, 4.5rem); align-items: center; }
+.hero > * { min-width: 0; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; font-stretch: 118%; letter-spacing: -0.01em; }
+.hero .role { font-family: var(--f-display); font-stretch: 85%; font-weight: 500; font-size: var(--step-2); color: var(--ink-soft); margin-top: 0.6rem; }
+.hero .lede { max-width: 58ch; margin-top: 1.4rem; font-size: 1.08rem; }
+.hero .links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.6rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; border: 1px solid var(--ink);
+  color: var(--ink); text-decoration: none; font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary:hover { background: var(--accent); color: var(--paper); }
+.hero figure { margin: 0; position: relative; }
+.hero figure img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; object-position: center 40%; background: var(--plate); }
+.hero figcaption { margin-top: 0.5rem; }
+
+/* Facts strip: a title block for the person */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--rule); background: var(--sheet); }
+.facts > div { padding: 0.9rem 1rem; border-right: 1px solid var(--rule); min-width: 0; }
+.facts > div:last-child { border-right: 0; }
+.facts .v { font-weight: 500; margin-top: 0.2rem; }
+
+/* Sections */
+section { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 0.6rem; margin-bottom: 2rem; }
+.section-head h2 { font-size: var(--step-3); font-weight: 750; font-stretch: 110%; }
+
+/* Project sheet */
+.sheet { background: var(--sheet); border: 1px solid var(--rule); margin-bottom: 2.5rem; }
+.sheet-body { padding: clamp(1.25rem, 3vw, 2.25rem); display: grid; gap: 2rem; }
+.sheet h3 { font-size: var(--step-3); font-weight: 750; font-stretch: 100%; }
+.sheet .kicker { color: var(--ink-soft); margin-top: 0.5rem; font-size: 1.05rem; max-width: 62ch; }
+
+/* Title block: drawing-style metadata grid along the foot of each sheet */
+.titleblock { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 0.8fr; border-top: 1px solid var(--rule); }
+.titleblock > div { padding: 0.7rem 1rem; border-right: 1px solid var(--rule); min-width: 0; }
+.titleblock > div:last-child { border-right: 0; }
+.titleblock .v { font-size: 0.9rem; margin-top: 0.15rem; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.cols > * { min-width: 0; }
+.prose { display: grid; gap: 0.9rem; max-width: 65ch; align-content: start; }
+.prose h4 { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0.4rem 0 0; font-weight: 500; }
+.prose ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+
+/* Results: figures with units */
+.results { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.results > div { padding: 1rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); min-width: 0; }
+.results .big { font-family: var(--f-display); font-weight: 700; font-stretch: 90%; font-size: var(--step-3); line-height: 1; font-variant-numeric: tabular-nums; }
+.results .big small { font-size: 0.45em; font-weight: 500; margin-left: 0.15em; color: var(--ink-soft); }
+.results .big.sel { color: var(--mark); }
+.results p { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.45rem; }
+/* Spec variant: words instead of numbers */
+.results.spec .big { font-size: var(--step-1); font-stretch: 95%; line-height: 1.2; }
+
+/* Figures */
+.figs { display: grid; gap: 1rem; }
+.figs.two { grid-template-columns: 1fr 1fr; }
+.figs.three { grid-template-columns: repeat(3, 1fr); }
+.figs > figure { min-width: 0; }
+figure.fig { margin: 0; display: grid; gap: 0.5rem; align-content: start; }
+figure.fig button { all: unset; cursor: zoom-in; display: block; background: var(--plate); border: 1px solid var(--rule); }
+figure.fig button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+figure.fig img { display: block; width: 100%; height: auto; }
+figure.fig.crop img { aspect-ratio: 4 / 3; object-fit: cover; }
+figure.fig.tall img { aspect-ratio: 3 / 4; object-fit: cover; }
+figcaption { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.45; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.fignum { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--accent); margin-right: 0.4em; }
+
+/* Before / after pair */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.ba > figure { min-width: 0; }
+.tag { font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.15em 0.5em; border: 1px solid currentColor; margin-right: 0.4em; }
+.tag.after { color: var(--mark); }
+
+.note { border-left: 3px solid var(--rule); padding: 0.2rem 0 0.2rem 1rem; color: var(--ink-soft); font-size: 0.95rem; max-width: 70ch; }
+
+/* Other work: small cards */
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); background: var(--sheet); }
+.minis > article { padding: 1.25rem; border-right: 1px solid var(--rule); min-width: 0; display: grid; gap: 0.5rem; align-content: start; }
+.minis > article:last-child { border-right: 0; }
+.minis h3 { font-size: var(--step-1); font-weight: 700; font-stretch: 100%; }
+.minis p { font-size: 0.93rem; }
+.minis .award { color: var(--mark); font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Experience timeline */
+.xp { border-top: 1px solid var(--rule); }
+.xp > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+.xp > div > * { min-width: 0; }
+.xp h3 { font-size: var(--step-1); font-weight: 700; font-stretch: 100%; }
+.xp .org { color: var(--ink-soft); margin-top: 0.15rem; }
+.xp ul { margin: 0.6rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; max-width: 70ch; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--rule); background: var(--sheet); }
+.skills > div { padding: 1.25rem; border-right: 1px solid var(--rule); min-width: 0; }
+.skills > div:last-child { border-right: 0; }
+.skills h3 { font-size: var(--step-1); font-weight: 700; font-stretch: 105%; margin-bottom: 0.8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips span { font-size: 0.85rem; padding: 0.2rem 0.55rem; border: 1px solid var(--rule); background: var(--paper); }
+.skills .evidence { margin-top: 0.9rem; font-size: 0.82rem; color: var(--ink-soft); }
+
+/* Education & recognition */
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.edu > * { min-width: 0; }
+.list { border-top: 1px solid var(--rule); }
+.list > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; border-bottom: 1px solid var(--rule); }
+.list > div > :first-child { min-width: 0; }
+.list .r { font-family: var(--f-mono); font-size: 0.85rem; white-space: nowrap; color: var(--ink-soft); }
+.list .r.hi { color: var(--mark); }
+.edu h3 { font-size: var(--step-1); font-weight: 700; margin-bottom: 0.8rem; }
+blockquote.quote { margin: 1.5rem 0 0; padding: 1.25rem 1.4rem; background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--accent); }
+blockquote.quote p { font-family: var(--f-display); font-stretch: 95%; font-size: var(--step-1); line-height: 1.35; }
+blockquote.quote footer { all: unset; display: block; margin-top: 0.7rem; font-size: 0.88rem; color: var(--ink-soft); }
+
+/* About / contact */
+.about { display: grid; grid-template-columns: 220px 1.4fr 1fr; gap: var(--gap); align-items: start; }
+.about > * { min-width: 0; }
+.about .portrait { margin: 0; }
+.about .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--rule); background: var(--plate); }
+.contact { border: 1px solid var(--rule); background: var(--sheet); }
+.contact > div { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.15rem; }
+.contact > div:last-child { border-bottom: 0; }
+.contact .v { overflow-wrap: anywhere; }
+
+body > .wrap > footer { border-top: 1px solid var(--rule); padding-block: 1.5rem 2.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-soft); }
+
+/* Lightbox */
+dialog.lb { border: 0; padding: 0; background: transparent; max-width: min(96vw, 1500px); max-height: 94vh; }
+dialog.lb::backdrop { background: rgba(8, 12, 16, 0.86); }
+dialog.lb img { display: block; max-width: 100%; max-height: 84vh; width: auto; height: auto; margin-inline: auto; background: var(--plate); }
+dialog.lb .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 0.6rem; color: #e3e9ee; font-size: 0.9rem; }
+dialog.lb button { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; background: transparent; color: #e3e9ee; border: 1px solid #e3e9ee; padding: 0.4rem 0.8rem; cursor: pointer; }
+
+@media (max-width: 960px) {
+  .skills { grid-template-columns: 1fr 1fr; }
+  .skills > div:nth-child(2n) { border-right: 0; }
+  .skills > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .about { grid-template-columns: 180px 1fr; }
+  .about .contact { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .hero, .cols, .edu { grid-template-columns: 1fr; }
+  .facts, .results { grid-template-columns: 1fr 1fr; }
+  .facts > div:nth-child(2n) { border-right: 0; }
+  .facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .titleblock { grid-template-columns: 1fr 1fr; }
+  .titleblock > div:nth-child(2n) { border-right: 0; }
+  .titleblock > div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .minis { grid-template-columns: 1fr; }
+  .minis > article { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .minis > article:last-child { border-bottom: 0; }
+  .figs.three { grid-template-columns: 1fr 1fr; }
+  .xp > div { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+@media (max-width: 560px) {
+  .figs.two, .figs.three, .ba { grid-template-columns: 1fr; }
+  .results { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; }
+  .skills > div { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .skills > div:last-child { border-bottom: 0; }
+  .about { grid-template-columns: 1fr; }
+  .about .portrait { max-width: 220px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="id">NIRAJ MULJI</span>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="label">Mechatronic Engineer · B.Eng (Hons), Curtin University</p>
+      <h1>Niraj Mulji</h1>
+      <p class="role">Mechanical design, automation and machine learning</p>
+      <p class="lede">I design hardware and the software around it, then test it with the right method: CFD and a smoke tunnel for airflow, cross-validation for models. My thesis turned a ceiling-mounted medical airflow system into a wearable cap. At Innovation Central Perth I shrank a large audio model to run on a Raspberry Pi, and built person tracking for an edge camera.</p>
+      <div class="links">
+        <a class="btn primary" href="#work">See projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/nirajmulji17" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Niraj-mulji" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="Niraj_Mulji_Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a>
+      </div>
+    </div>
+    <figure>
+      <img src="img/thesis-render.webp" alt="Render of the wearable laminar-flow cap: a black cap with an integrated blower housing on top and a nozzle plate under the brim." width="864" height="1152">
+      <figcaption class="mono">Fig. 0 · Concept render of the wearable laminar-flow cap</figcaption>
+    </figure>
+  </div>
+
+  <div class="facts">
+    <div><p class="label">Degree</p><p class="v">B.Eng (Hons) Mechatronic, Curtin</p></div>
+    <div><p class="label">Completed</p><p class="v">August 2026</p></div>
+    <div><p class="label">Open to</p><p class="v">Mechanical, mechatronics &amp; ML roles</p></div>
+    <div><p class="label">Work rights</p><p class="v">Full (Subclass 485)</p></div>
+  </div>
+
+  <section id="work" aria-labelledby="work-h">
+    <div class="section-head">
+      <h2 id="work-h">Selected work</h2>
+      <span class="label">3 sheets</span>
+    </div>
+
+    <!-- SHEET 1: THESIS -->
+    <article class="sheet" aria-labelledby="p1">
+      <div class="sheet-body">
+        <div>
+          <p class="label">Honours thesis · Mechanical design &amp; CFD</p>
+          <h3 id="p1">Wearable laminar-flow cap for allergy sufferers</h3>
+          <p class="kicker">A cap that blows a curtain of filtered, laminar air down over the wearer's face, so pollen and dust are pushed away from the breathing zone before they can be inhaled. I designed the nozzle that makes the curtain.</p>
+        </div>
+
+        <div class="results">
+          <div><p class="big num">924</p><p>CFD simulations to tune the nozzle, in SolidWorks Flow Simulation</p></div>
+          <div><p class="big num sel">&gt;95<small>%</small></p><p>clean air at the breathing zone in calm conditions</p></div>
+          <div><p class="big num">38</p><p>nozzles on a 72 × 30 mm plate: 19 converging, 19 diverging</p></div>
+          <div><p class="big num">0</p><p>Peltier coolers needed, unlike every earlier laminar-airflow device</p></div>
+        </div>
+
+        <div class="cols">
+          <div class="prose">
+            <h4>Problem</h4>
+            <p>Allergic rhinitis affects about 400 million people. Laminar-airflow units that work in clinical trials are stationary and ceiling-mounted, so they can't protect anyone outdoors during the day, when exposure is highest.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Reviewed patents and clinical literature to set 13 quantitative specifications (250 g mass target, HEPA H11 filter, Re &lt; 2000 per nozzle).</li>
+              <li>Modelled 12 nozzle designs in CAD and swept each through 11 inlet velocities (0.5–3.5 m/s) and 7 crosswind speeds (0–3.5 m/s).</li>
+              <li>Chose the taper angle and outlet diameter with weighted multi-criteria assessments, then checked the choice held under five weighting scenarios.</li>
+              <li>3D-printed the nozzle plate and ran a smoke-tunnel test to compare real streaklines with the simulation.</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h4>Key decision</h4>
+            <p>Diverging nozzles give the cleanest laminar flow in still air. Converging nozzles resist crosswind better. I put both on one plate: converging jets around the edge shield a diverging laminar core. No wearable design I reviewed combines the two geometries in one array.</p>
+            <h4>Outcome</h4>
+            <p>Final design: 5° half-angle, 5.5 mm outlets, hybrid array. It meets the clean-air target in calm and light-breeze conditions. In moderate crosswind protection drops, and the thesis sets out by how much.</p>
+            <h4>Tools</h4>
+            <p>SolidWorks, SolidWorks Flow Simulation (k-ε RANS), Python, 3D printing (PLA), multi-criteria assessment</p>
+          </div>
+        </div>
+
+        <div class="figs two">
+          <figure class="fig">
+            <button type="button" data-full="img/block-diagram.webp" aria-label="Enlarge: system block diagram"><img src="img/block-diagram.webp" alt="Block diagram: inlet vent, brushless DC blower, HEPA H11 filter cartridge, plenum, hybrid nozzle plate, laminar curtain over a 20 by 10 cm breathing zone." loading="lazy" width="1600" height="877"></button>
+            <figcaption><span class="fignum">FIG 1.1</span><b>System layout.</b> Air path from inlet vent through blower, HEPA filter and plenum to the hybrid nozzle plate.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button type="button" data-full="img/cfd-streamlines.webp" aria-label="Enlarge: CFD flow trajectories"><img src="img/cfd-streamlines.webp" alt="Cross-section of the nozzle array with red simulated flow trajectories exiting as parallel streams." loading="lazy" width="1600" height="551"></button>
+            <figcaption><span class="fignum">FIG 1.2</span><b>Simulated trajectories</b> through a cross-section of the hybrid nozzle array.</figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <p class="label" style="margin-bottom:0.75rem">Smoke-tunnel test · 1.5 m/s inlet</p>
+          <div class="ba">
+            <figure class="fig">
+              <button type="button" data-full="img/smoke-baseline.webp" aria-label="Enlarge: baseline smoke test"><img src="img/smoke-baseline.webp" alt="Acrylic tunnel with fog and no nozzle plate: the fog mixes without structure." loading="lazy" width="1080" height="573"></button>
+              <figcaption><span class="tag">Before</span>Nozzle plate removed. Fog mixes with no laminar layers.</figcaption>
+            </figure>
+            <figure class="fig">
+              <button type="button" data-full="img/smoke-hybrid.webp" aria-label="Enlarge: hybrid nozzle smoke test"><img src="img/smoke-hybrid.webp" alt="Same tunnel with the 3D-printed hybrid nozzle installed: fog leaves the plate in layered streaklines." loading="lazy" width="945" height="476"></button>
+              <figcaption><span class="tag after">After</span>Hybrid nozzle fitted. Layered streaklines leave the plate, matching the CFD.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="figs two">
+          <figure class="fig">
+            <button type="button" data-full="img/pca-crosswind.webp" aria-label="Enlarge: clean air versus crosswind chart"><img src="img/pca-crosswind.webp" alt="Line chart: average percentage of clean air falls from about 95 percent at zero crosswind to 20 to 30 percent at 3.5 metres per second, for six taper configurations." loading="lazy" width="1600" height="960"></button>
+            <figcaption><span class="fignum">FIG 1.3</span><b>Clean air vs crosswind</b> for six taper configurations. All start above 90% in still air; they separate as wind rises.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button type="button" data-full="img/mca-diameter.webp" aria-label="Enlarge: nozzle diameter ranking"><img src="img/mca-diameter.webp" alt="Bar chart ranking six nozzle diameters by weighted composite score; 5.5 mm is highest at 0.693." loading="lazy" width="1600" height="889"></button>
+            <figcaption><span class="fignum">FIG 1.4</span><b>Diameter selection.</b> 5.5 mm scored highest (0.693) on a seven-criterion assessment.</figcaption>
+          </figure>
+        </div>
+
+        <div class="figs three">
+          <figure class="fig tall">
+            <button type="button" data-full="img/cap-prototype-1.webp" aria-label="Enlarge: prototype photo 1"><img src="img/cap-prototype-1.webp" alt="Prototype cap on a stand with blower, wiring and electronics mounted on the crown." loading="lazy" width="346" height="768"></button>
+            <figcaption><span class="fignum">FIG 1.5</span><b>Assembled prototype.</b> My nozzle plate, combined with parts developed by fellow students Hayden and Curren.</figcaption>
+          </figure>
+          <figure class="fig tall">
+            <button type="button" data-full="img/cap-prototype-2.webp" aria-label="Enlarge: prototype photo 2"><img src="img/cap-prototype-2.webp" alt="Rear view of the prototype cap showing the blower and wiring." loading="lazy" width="346" height="768"></button>
+            <figcaption><span class="fignum">FIG 1.6</span>Prototype, rear view.</figcaption>
+          </figure>
+          <figure class="fig tall">
+            <button type="button" data-full="img/nozzle-in-cap.webp" aria-label="Enlarge: nozzle plate under brim"><img src="img/nozzle-in-cap.webp" alt="3D-printed nozzle plate fitted under the brim of a cap." loading="lazy" width="1600" height="721"></button>
+            <figcaption><span class="fignum">FIG 1.7</span>My 3D-printed nozzle plate, fitted under the brim.</figcaption>
+          </figure>
+        </div>
+
+        <p class="note">Limits I set out in the thesis: the CFD models the nozzle plate in free air, without a head, breathing or body heat, so the clean-air figures are an upper bound. Mannequin testing with a particle counter is the next step on the roadmap.</p>
+      </div>
+      <div class="titleblock">
+        <div><p class="label">Project</p><p class="v">B.Eng (Hons) research project, MXEN4000 / MXEN4004</p></div>
+        <div><p class="label">Supervisor</p><p class="v">Prof. Tele Tan</p></div>
+        <div><p class="label">Date</p><p class="v num">2025 – May 2026</p></div>
+        <div><p class="label">Sheet</p><p class="v num">1 of 3</p></div>
+      </div>
+    </article>
+
+    <!-- SHEET 2: ECHO -->
+    <article class="sheet" aria-labelledby="p2">
+      <div class="sheet-body">
+        <div>
+          <p class="label">Internship · Innovation Central Perth · Machine learning</p>
+          <h3 id="p2">Echo: sorting unlabelled audio</h3>
+          <p class="kicker">An industry partner collects audio from recorders in the field, and staff had to listen to it by hand to sort it. Echo groups sounds automatically, with no labels needed, using a model small enough to run on a Raspberry Pi.</p>
+        </div>
+
+        <div class="results">
+          <div><p class="big num sel">81.5<small>%</small></p><p>out-of-sample accuracy on all 8,732 UrbanSound8K clips</p></div>
+          <div><p class="big num">91.9<small>%</small></p><p>on 160 clips from a different dataset (ESC-50, 4 shared classes)</p></div>
+          <div><p class="big num">50<small>×</small></p><p>smaller than the CLAP teacher it learned from (~10 MB)</p></div>
+          <div><p class="big num">0.61</p><p>clustering ARI for CLAP, vs 0.42 for CNN14 and 0.15 for HuBERT</p></div>
+        </div>
+
+        <div class="cols">
+          <div class="prose">
+            <h4>Approach</h4>
+            <ul>
+              <li>Took over from a previous intern's starting work and ran the project solo from there.</li>
+              <li>Compared three pre-trained audio models (CLAP, CNN14, HuBERT) with five clustering methods. CLAP's embeddings grouped sounds best.</li>
+              <li>Trained a compact VGG-style CNN to reproduce CLAP's embeddings with a cosine distillation loss. The encoder never sees a class label.</li>
+              <li>Built in training improvements from the earlier report: weighted sampling for rare classes, SpecAugment, gain jitter and noise, and AdamW with cosine annealing.</li>
+              <li>Packaged the model as one file with a Gradio app for drag-and-drop classification.</li>
+              <li>Retrained the student on the partner's own field recordings, converted it to ONNX and deployed it on a Raspberry Pi 5 for on-device classification.</li>
+            </ul>
+            <p class="note">The partner's data and results are confidential. Every figure on this sheet comes from public datasets.</p>
+          </div>
+          <div class="prose">
+            <h4>What I learned</h4>
+            <p>HDBSCAN on CLAP scored an ARI of 0.883 when fitted and scored on the same clips. On held-out clips it fell to 0.036. That result moved the project to a trained student model and to strict 10-fold evaluation for every later number.</p>
+            <h4>Tools</h4>
+            <p>Python, PyTorch, librosa, scikit-learn, HDBSCAN, UMAP, LAION-CLAP, ONNX, Raspberry Pi 5, Gradio, Docker, Linux GPU server</p>
+            <h4>Code</h4>
+            <p><a href="https://github.com/Niraj-mulji/echo-audio" target="_blank" rel="noopener">github.com/Niraj-mulji/echo-audio</a> (MIT)</p>
+          </div>
+        </div>
+
+        <div class="figs two">
+          <figure class="fig">
+            <button type="button" data-full="img/echo-backbones.webp" aria-label="Enlarge: model comparison"><img src="img/echo-backbones.webp" alt="Bar charts of ARI, NMI and silhouette scores for CLAP, CNN14 and HuBERT across five clustering methods." loading="lazy" width="1376" height="380"></button>
+            <figcaption><span class="fignum">FIG 2.1</span><b>Choosing a teacher.</b> CLAP leads on ARI and NMI across clustering methods.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button type="button" data-full="img/echo-umap.webp" aria-label="Enlarge: UMAP embeddings"><img src="img/echo-umap.webp" alt="Three UMAP scatter plots of embeddings coloured by true class; CLAP shows the clearest separate clusters." loading="lazy" width="1379" height="390"></button>
+            <figcaption><span class="fignum">FIG 2.2</span><b>Embedding maps</b> coloured by true class. CLAP forms the cleanest clusters.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button type="button" data-full="img/echo-full-eval.webp" aria-label="Enlarge: full evaluation"><img src="img/echo-full-eval.webp" alt="Per-class correct and incorrect counts and accuracy bars; overall 7,113 of 8,732 correct." loading="lazy" width="1376" height="457"></button>
+            <figcaption><span class="fignum">FIG 2.3</span><b>Full evaluation.</b> Each clip predicted by a model that never trained on its fold.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button type="button" data-full="img/echo-esc50.webp" aria-label="Enlarge: ESC-50 confusion matrix"><img src="img/echo-esc50.webp" alt="Confusion matrices for car horn, dog bark, engine and siren on ESC-50; overall accuracy 91.9 percent." loading="lazy" width="1379" height="506"></button>
+            <figcaption><span class="fignum">FIG 2.4</span><b>New dataset test</b> on ESC-50 clips the model had never heard.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><p class="label">Project</p><p class="v">12-week internship, Innovation Central Perth (Curtin). Solo.</p></div>
+        <div><p class="label">Supervisor</p><p class="v">Dr Dan Marrable</p></div>
+        <div><p class="label">Partner</p><p class="v">Confidential</p></div>
+        <div><p class="label">Sheet</p><p class="v num">2 of 3</p></div>
+      </div>
+    </article>
+
+    <!-- SHEET 3: SMART SHOPPER -->
+    <article class="sheet" aria-labelledby="p3">
+      <div class="sheet-body">
+        <div>
+          <p class="label">Internship · Innovation Central Perth · Computer vision</p>
+          <h3 id="p3">Smart Shopper: tracking people with an edge camera</h3>
+          <p class="kicker">An internal ICP project to learn how shoppers move through a store. A ceiling camera on a Raspberry Pi 5 finds each person, follows them with a fixed ID, and plots them live on a floor map. I built the backend that does the capture, detection and tracking.</p>
+        </div>
+
+        <div class="results">
+          <div><p class="big num sel">30<small>fps</small></p><p>live detection and tracking on the Pi 5, up from 6–7 fps</p></div>
+          <div><p class="big num">−90<small>%</small></p><p>false positives after retraining YOLOv8 on CrowdHuman</p></div>
+          <div><p class="big num">+70<small>%</small></p><p>better tracking of people partly hidden by shelves or other shoppers</p></div>
+          <div><p class="big num">5</p><p>people on the team; I owned the capture, detection and tracking backend</p></div>
+        </div>
+
+        <div class="cols">
+          <div class="prose">
+            <h4>What I built</h4>
+            <ul>
+              <li>Frame capture from the Pi camera, feeding a detector that runs on the Hailo accelerator, with a standard YOLO model as fallback.</li>
+              <li>Person labelling with a YOLOv8 model retrained on the CrowdHuman dataset, which cut missed detections when people overlapped and reduced false positives.</li>
+              <li>A tracker that matches detections between frames by overlap and distance, so each shopper keeps one ID.</li>
+              <li>Camera calibration with a checkerboard and a measured floor grid, turning each tracked position into real-world coordinates.</li>
+              <li>A live web dashboard (Flask) with the video stream and a shopper location map.</li>
+            </ul>
+          </div>
+          <div class="prose">
+            <h4>Team</h4>
+            <p>A team of five. The tracked positions were published through AWS IoT Core to feed live Power BI dashboards. The project grew out of the team's Smart Shopper pitch, built on a Canstar Blue survey of 3,000 shoppers where 24% named checkout queues as their top complaint.</p>
+            <h4>Hardware</h4>
+            <p>Raspberry Pi 5 with a Hailo-8L AI accelerator HAT, so detection runs on the device with no cloud round-trip.</p>
+            <h4>Tools</h4>
+            <p>Python, OpenCV, PyTorch, Ultralytics YOLOv8, Hailo Dataflow Compiler, Picamera2, Flask, AWS IoT Core</p>
+          </div>
+        </div>
+
+        <div class="figs two">
+          <figure class="fig">
+            <button type="button" data-full="img/shopper-grid.webp" aria-label="Enlarge: calibration grid on camera view"><img src="img/shopper-grid.webp" alt="Wide-angle ceiling camera view of an office test area with a red floor grid drawn over it, corners labelled 0,100 and 100,100 and 100,0." loading="lazy" width="816" height="564"></button>
+            <figcaption><span class="fignum">FIG 3.1</span><b>Calibration.</b> A measured grid on the floor of the test area links camera pixels to floor coordinates.</figcaption>
+          </figure>
+          <figure class="fig">
+            <button type="button" data-full="img/shopper-map.webp" aria-label="Enlarge: live shopper location map"><img src="img/shopper-map.webp" alt="Shopper location map on a 100 by 100 grid showing three tracked people with ID numbers, coordinates and short trails of their recent path." loading="lazy" width="640" height="480"></button>
+            <figcaption><span class="fignum">FIG 3.2</span><b>Live output.</b> Three tracked people, each with an ID, a position and a trail of where they've been.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><p class="label">Project</p><p class="v">Internal project, Innovation Central Perth</p></div>
+        <div><p class="label">My role</p><p class="v">Backend: capture, detection, tracking</p></div>
+        <div><p class="label">Date</p><p class="v num">2025</p></div>
+        <div><p class="label">Sheet</p><p class="v num">3 of 3</p></div>
+      </div>
+    </article>
+
+    <p class="label" style="margin: 3rem 0 1rem">Also built during my degree</p>
+    <div class="minis">
+      <article>
+        <p class="award">Australian Control Engineering Prize</p>
+        <h3>PLC &amp; SCADA automation</h3>
+        <p>Programmed Festo training rigs in Sysmac Studio (ladder logic and structured text) and built HMIs in Ignition SCADA. Awarded the Most Outstanding Project in the year-4 PLC/SCADA units, 2025.</p>
+      </article>
+      <article>
+        <p class="label">Robotics</p>
+        <h3>ROS2 control of a WX250s arm</h3>
+        <p>Designed a ROS2 control system with four custom nodes and custom action interfaces. Built the URDF model and checked kinematics and motion planning in RViz2.</p>
+      </article>
+      <article>
+        <p class="label">High-performance computing</p>
+        <h3>Parallel jobs on Setonix</h3>
+        <p>Ran parallel MPI workloads on the Pawsey Setonix supercomputer, including a multi-criteria nozzle-diameter selection across seven wind speeds that fed the thesis design.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="xp-h">
+    <div class="section-head">
+      <h2 id="xp-h">Experience</h2>
+    </div>
+    <div class="xp">
+      <div>
+        <p class="mono num">Jun 2026 – now</p>
+        <div>
+          <h3>Data Analyst, LLM response evaluation</h3>
+          <p class="org">Telus International · Remote</p>
+          <ul>
+            <li>Rate LLM responses for accuracy, relevance and completeness, and flag factual errors, reasoning gaps and hallucinations.</li>
+            <li>Write and test prompts across different LLMs and compare their outputs; evaluate search results for intent and location accuracy.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="mono num">Jul 2025 – May 2026</p>
+        <div>
+          <h3>Engineering Intern</h3>
+          <p class="org">Innovation Central Perth · Curtin University</p>
+          <ul>
+            <li>Built Echo, an unsupervised audio classifier for an industry partner, and deployed it on a Raspberry Pi 5 (sheet 2).</li>
+            <li>Built the detection and tracking backend for Smart Shopper in a team of five: 30 fps on the Pi, 90% fewer false positives (sheet 3).</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <p class="mono num">2022 – now</p>
+        <div>
+          <h3>Retail and warehouse roles</h3>
+          <p class="org">Global Furniture Wholesalers · Ausital Furniture · Mini-Price, Perth</p>
+          <ul>
+            <li>Customer advice, delivery coordination with shipping agents, and order picking for 15+ wholesale buyers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="section-head">
+      <h2 id="skills-h">Skills</h2>
+      <span class="label">Each backed by a project above</span>
+    </div>
+    <div class="skills">
+      <div>
+        <h3>Mechanical &amp; fluids</h3>
+        <div class="chips"><span>SolidWorks</span><span>Flow Simulation (CFD)</span><span>AutoCAD</span><span>Multi-criteria assessment</span><span>3D printing</span><span>Flow visualisation</span></div>
+        <p class="evidence">Thesis: 924-case CFD study, nozzle design, smoke-tunnel test</p>
+      </div>
+      <div>
+        <h3>Machine learning &amp; vision</h3>
+        <div class="chips"><span>Python</span><span>PyTorch</span><span>OpenCV</span><span>YOLO</span><span>Knowledge distillation</span><span>Clustering</span><span>scikit-learn</span></div>
+        <p class="evidence">Echo distillation; Smart Shopper detection and tracking</p>
+      </div>
+      <div>
+        <h3>Robotics &amp; automation</h3>
+        <div class="chips"><span>ROS2</span><span>RViz2 / URDF</span><span>Sysmac Studio</span><span>Ignition SCADA</span><span>C</span><span>Raspberry Pi</span><span>Arduino</span></div>
+        <p class="evidence">WX250s arm; prize-winning PLC/SCADA project</p>
+      </div>
+      <div>
+        <h3>Deployment &amp; tools</h3>
+        <div class="chips"><span>Hailo-8L</span><span>ONNX</span><span>Docker</span><span>AWS IoT Core</span><span>HPC (Setonix, MPI)</span><span>Git &amp; GitHub</span></div>
+        <p class="evidence">Edge inference on a Pi 5; open-sourced Echo</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <div class="section-head">
+      <h2 id="edu-h">Education &amp; recognition</h2>
+    </div>
+    <div class="edu">
+      <div>
+        <h3>Bachelor of Engineering (Mechatronic) (Honours)</h3>
+        <p class="label" style="margin-bottom:1rem">Curtin University · 2023 – 2026</p>
+        <div class="list">
+          <div><span>Course weighted average</span><span class="r hi num">71.96</span></div>
+          <div><span>Completed</span><span class="r num">21 Aug 2026</span></div>
+        </div>
+        <p style="margin-top:1rem">Coursework included control systems, embedded systems, PLC programming, machine learning, robotics, mechanical design and high-performance computing.</p>
+      </div>
+      <div>
+        <h3>Awards &amp; certificates</h3>
+        <div class="list">
+          <div><span>Australian Control Engineering Prize: Most Outstanding Project, PLC/SCADA</span><span class="r num">2025</span></div>
+          <div><span>Google AI Professional Certificate (Coursera, 8 courses)</span><span class="r num">2026</span></div>
+          <div><span>Diploma of Engineering, Curtin College, CWA 79.8%</span><span class="r num">2023</span></div>
+        </div>
+        <blockquote class="quote">
+          <p>“Niraj demonstrated exceptional technical aptitude and a proactive approach to solving complex challenges.”</p>
+          <footer>Dr Dan Marrable, Director, Innovation Central Perth</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="section-head">
+      <h2 id="about-h">About</h2>
+    </div>
+    <div class="about">
+      <figure class="portrait">
+        <img src="img/headshot.webp" alt="Portrait of Niraj Mulji in a grey polo shirt, standing outdoors in front of a steel-framed building." width="720" height="901" loading="lazy">
+      </figure>
+      <div class="prose">
+        <p>I'm a Mechatronic Engineering (Honours) graduate from Curtin University. My work runs from CAD and CFD, through embedded hardware and PLCs, to machine learning on small devices. I like projects that go from a physical problem to something that works, and I test my own results hard. In both my thesis and Echo, the most useful finding was the one that showed where the first answer fell short.</p>
+        <p>I'm looking for a graduate role in mechanical, mechatronics or machine-learning engineering, ideally where hardware and software meet.</p>
+      </div>
+      <div class="contact" id="contact">
+        <div><p class="label">Email</p><p class="v"><a href="mailto:nirajmulji17@gmail.com">nirajmulji17@gmail.com</a></p></div>
+        <div><p class="label">LinkedIn</p><p class="v"><a href="https://www.linkedin.com/in/nirajmulji17" target="_blank" rel="noopener">linkedin.com/in/nirajmulji17</a></p></div>
+        <div><p class="label">GitHub</p><p class="v"><a href="https://github.com/Niraj-mulji" target="_blank" rel="noopener">github.com/Niraj-mulji</a></p></div>
+        <div><p class="label">Location</p><p class="v">Perth, Western Australia</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">Niraj Mulji · 2026</span>
+    <span class="mono">Draft v0.3</span>
+  </footer>
+</div>
+
+<dialog class="lb" id="lightbox" aria-label="Enlarged figure">
+  <img id="lb-img" alt="">
+  <div class="bar"><span id="lb-cap"></span><button type="button" id="lb-close">Close</button></div>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('lightbox');
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  document.querySelectorAll('figure.fig button[data-full]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var inner = btn.querySelector('img');
+      img.src = btn.getAttribute('data-full');
+      img.alt = inner ? inner.alt : '';
+      var fc = btn.closest('figure').querySelector('figcaption');
+      cap.textContent = fc ? fc.textContent : '';
+      if (dlg.showModal) dlg.showModal();
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
